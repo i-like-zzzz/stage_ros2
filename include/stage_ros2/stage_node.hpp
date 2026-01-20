@@ -1,19 +1,6 @@
 #ifndef STAGE_ROS2_PKG__STAGE_ROS_HPP_
 #define STAGE_ROS2_PKG__STAGE_ROS_HPP_
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <signal.h>
-#include <mutex>
-
-// libstage
-#include <stage.hh>
-
-// roscpp
+// ROS2 headers first (to avoid X11 None macro conflict)
 #include <rclcpp/rclcpp.hpp>
 #include <std_srvs/srv/empty.hpp>
 #include <geometry_msgs/msg/twist.hpp>
@@ -27,6 +14,19 @@
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2/transform_datatypes.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <signal.h>
+#include <mutex>
+
+// libstage (must be included after ROS2 headers to avoid X11 None macro conflict)
+#include <stage.hh>
 
 #include "stage_ros2/visibility.h"
 
